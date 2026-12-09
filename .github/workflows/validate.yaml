@@ -1,4 +1,4 @@
-name: Validate
+name: Validate and release
 
 on:
   push:
@@ -33,3 +33,47 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
+
+  # Publishes a release when the version in manifest.json changes on main and
+  # the checks above have passed. Bump "version" to release; nothing happens
+  # if a release for that version already exists.
+  release:
+    needs: [tests, hassfest]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: version
+        run: |
+          version=$(jq -r .version custom_components/reclaim_heatpump/manifest.json)
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+      - name: Check for an existing release
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already exists, skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build zip
+        if: steps.existing.outputs.exists == 'false'
+        run: cd custom_components/reclaim_heatpump && zip -r "$GITHUB_WORKSPACE/reclaim_heatpump.zip" . -x '__pycache__/*'
+      - name: Publish release
+        if: steps.existing.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          notes=".github/release-notes/${TAG}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$TAG" reclaim_heatpump.zip --target "$GITHUB_SHA" --title "$TAG" --notes-file "$notes"
+          else
+            gh release create "$TAG" reclaim_heatpump.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi

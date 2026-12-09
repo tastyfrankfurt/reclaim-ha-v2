@@ -80,6 +80,14 @@ pytest
 
 The `api` package has no Home Assistant imports and can be used on its own.
 
+### Releasing
+
+Bump `version` in `custom_components/reclaim_heatpump/manifest.json` and push to
+`main`. When the tests and hassfest pass, the workflow tags `v<version>` and
+publishes a GitHub release (with a zip of the integration). Optional release
+notes go in `.github/release-notes/v<version>.md`; otherwise GitHub generates
+them from the commits.
+
 ## Credits
 
 Thanks to David Collett, whose
