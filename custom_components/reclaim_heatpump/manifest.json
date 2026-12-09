@@ -1,6 +1,9 @@
 {
   "domain": "reclaim_heatpump",
   "name": "Reclaim Energy Heat Pump",
+  "categories": [
+    "climate.water_heaters"
+  ],
   "codeowners": [
     "@tastyfrankfurt"
   ],
