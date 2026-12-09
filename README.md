@@ -64,7 +64,7 @@ Copy `custom_components/reclaim_heatpump` into your Home Assistant
 then enter the device ID from the sticker on the controller or the manual.
 Setup waits up to 30 seconds for the heat pump to answer.
 
-Requires Home Assistant 2025.2 or newer.
+Requires Home Assistant 2025.2 or newer. The integration icon shows from 2026.3.
 
 ## Development
 

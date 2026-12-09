@@ -1,0 +1,43 @@
+{
+  "entity": {
+    "sensor": {
+      "run_status": { "default": "mdi:heat-pump-outline" },
+      "compressor_hours": { "default": "mdi:timer-outline" },
+      "compressor_starts": { "default": "mdi:counter" },
+      "compressor_speed": { "default": "mdi:speedometer" },
+      "water_pump_speed": { "default": "mdi:pump" },
+      "fan_speed": { "default": "mdi:fan" }
+    },
+    "binary_sensor": {
+      "compressor_running": {
+        "default": "mdi:heat-pump-outline",
+        "state": { "on": "mdi:heat-pump" }
+      }
+    },
+    "switch": {
+      "boost": {
+        "default": "mdi:rocket-launch-outline",
+        "state": { "on": "mdi:rocket-launch" }
+      }
+    },
+    "select": {
+      "mode": { "default": "mdi:water-boiler-auto" },
+      "holiday_return_day": { "default": "mdi:calendar-arrow-left" }
+    },
+    "number": {
+      "mode5_timer1_hours": { "default": "mdi:timer-sand" },
+      "mode5_timer2_hours": { "default": "mdi:timer-sand" },
+      "mode6_timer1_hours": { "default": "mdi:timer-sand" },
+      "mode6_timer2_hours": { "default": "mdi:timer-sand" },
+      "mode7_hours": { "default": "mdi:timer-sand" }
+    },
+    "time": {
+      "mode5_timer1_start": { "default": "mdi:clock-start" },
+      "mode5_timer2_start": { "default": "mdi:clock-start" },
+      "mode6_timer1_start": { "default": "mdi:clock-start" },
+      "mode6_timer2_start": { "default": "mdi:clock-start" },
+      "mode7_start": { "default": "mdi:clock-start" },
+      "holiday_return_hour": { "default": "mdi:clock-start" }
+    }
+  }
+}
