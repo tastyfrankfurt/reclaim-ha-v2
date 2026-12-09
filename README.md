@@ -1,0 +1,88 @@
+# Reclaim Energy heat pump for Home Assistant
+
+A Home Assistant integration for Reclaim Energy heat pump hot water systems
+with the wifi-enabled **v2 controller**.
+
+## What you get
+
+| Entity | Default | Notes |
+| --- | --- | --- |
+| Water heater | on | Tank temperature and operating mode in one card |
+| Tank temperature, ambient temperature | on | |
+| Power (W) | on | |
+| Energy (kWh) | on | Worked out from power, ready for the Energy dashboard |
+| Run status | on | Off, On, Boost, Legionella cycle, Purging, ... |
+| Heating | on | Whether the compressor is running |
+| Boost | on | Switch |
+| Operating mode | on | Modes 1 to 8 |
+| Other temperatures, current, compressor hours/starts, fan/pump/compressor speed | off | Enable in the entity settings |
+| Timer settings for modes 5 to 8 | off | Start times (whole hours), lengths and temperature thresholds |
+
+Entities show as unavailable while the cloud connection is down. Diagnostics
+can be downloaded from the device page (the device ID and certificate are
+redacted).
+
+### Energy
+
+The Energy sensor adds up the power readings using the trapezoidal rule.
+Readings arrive every 30 seconds while heating and every 5 minutes when idle.
+Gaps of more than 10 minutes, and any time the connection is down, are not
+counted. The total is saved and survives restarts. Add it under
+**Settings › Dashboards › Energy › Individual devices**.
+
+## How it connects
+
+The v2 controller has no local API. It talks to the manufacturer's AWS IoT
+service in Sydney, and this integration does the same:
+
+1. During setup it requests a client certificate from AWS IoT, using the same
+   anonymous Amazon Cognito identity the official app uses. This happens once;
+   the certificate is stored in the config entry.
+2. It keeps an MQTT (TLS, port 8883) connection open, subscribes to the
+   controller's status topic, and asks for all values every 30 s or 5 min.
+3. Settings changes are sent as register writes; the controller confirms each one.
+
+The only thing you enter is the 17 digit device ID. Anyone who knows that ID
+can talk to your heat pump through the vendor's cloud, so keep it private.
+
+## Install
+
+### HACS
+
+1. HACS › three dots › **Custom repositories**
+2. Add `https://github.com/tastyfrankfurt/reclaim-ha-v2`, category **Integration**
+3. Download **Reclaim Energy Heat Pump**, then restart Home Assistant
+
+### Manual
+
+Copy `custom_components/reclaim_heatpump` into your Home Assistant
+`config/custom_components` folder and restart.
+
+### Set up
+
+**Settings › Devices & services › Add integration › Reclaim Energy Heat Pump**,
+then enter the device ID from the sticker on the controller or the manual.
+Setup waits up to 30 seconds for the heat pump to answer.
+
+Requires Home Assistant 2025.2 or newer.
+
+## Development
+
+```sh
+pip install -r requirements_test.txt ruff
+ruff check . && ruff format --check .
+pytest
+```
+
+The `api` package has no Home Assistant imports and can be used on its own.
+
+## Credits
+
+Thanks to David Collett, whose
+[reclaimenergy](https://github.com/david-collett/reclaimenergy) project first
+documented how the v2 controller talks to the cloud. This is an independent
+implementation; none of its code is used here.
+
+## License
+
+MIT

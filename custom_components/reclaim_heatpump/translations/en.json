@@ -1,0 +1,192 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Reclaim heat pump",
+        "description": "Enter the 17 digit device ID from the sticker on the controller or the manual. Setup registers a client certificate with the Reclaim cloud service and waits up to 30 seconds for the heat pump to answer.",
+        "data": {
+          "device_id": "Device ID"
+        }
+      }
+    },
+    "error": {
+      "invalid_device_id": "That is not a valid device ID. Check all 17 digits.",
+      "cannot_provision": "Could not register with the Reclaim cloud service. Try again later.",
+      "no_response": "The heat pump did not answer. Check it is powered on and connected to wifi, then try again."
+    },
+    "abort": {
+      "already_configured": "This heat pump is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "run_status": {
+        "name": "Run status",
+        "state": {
+          "off": "Off",
+          "on": "On",
+          "boost": "Boost",
+          "legionella": "Legionella cycle",
+          "purging": "Purging",
+          "on_inactive": "On (inactive)",
+          "boost_inactive": "Boost (inactive)",
+          "legionella_inactive": "Legionella cycle (inactive)",
+          "purging_inactive": "Purging (inactive)"
+        }
+      },
+      "tank_temperature": {
+        "name": "Tank temperature"
+      },
+      "ambient_temperature": {
+        "name": "Ambient temperature"
+      },
+      "water_inlet_temperature": {
+        "name": "Water inlet temperature"
+      },
+      "water_outlet_temperature": {
+        "name": "Water outlet temperature"
+      },
+      "discharge_temperature": {
+        "name": "Discharge temperature"
+      },
+      "suction_temperature": {
+        "name": "Suction temperature"
+      },
+      "evaporator_temperature": {
+        "name": "Evaporator temperature"
+      },
+      "case_temperature": {
+        "name": "Case temperature"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Energy"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "compressor_hours": {
+        "name": "Compressor hours"
+      },
+      "compressor_starts": {
+        "name": "Compressor starts"
+      },
+      "compressor_speed": {
+        "name": "Compressor speed"
+      },
+      "water_pump_speed": {
+        "name": "Water pump speed"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      }
+    },
+    "binary_sensor": {
+      "compressor_running": {
+        "name": "Heating"
+      }
+    },
+    "switch": {
+      "boost": {
+        "name": "Boost"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Operating mode",
+        "state": {
+          "always_on": "Mode 1: 24 hours",
+          "off_peak_1": "Mode 2: Off-peak 1",
+          "off_peak_2": "Mode 3: Off-peak 2",
+          "solar_pv": "Mode 4: Solar PV",
+          "user_timers": "Mode 5: User timers",
+          "user_timers_temperature": "Mode 6: User timers and temperature",
+          "solar_pv_default_timer": "Mode 7: Solar PV default timer",
+          "holiday": "Mode 8: Holiday"
+        }
+      },
+      "holiday_return_day": {
+        "name": "Holiday return day",
+        "state": {
+          "sunday": "Sunday",
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday"
+        }
+      }
+    },
+    "number": {
+      "mode5_timer1_hours": {
+        "name": "Mode 5 timer 1 length"
+      },
+      "mode5_timer2_hours": {
+        "name": "Mode 5 timer 2 length"
+      },
+      "mode5_timer2_on_below": {
+        "name": "Mode 5 timer 2 start below"
+      },
+      "mode6_timer1_hours": {
+        "name": "Mode 6 timer 1 length"
+      },
+      "mode6_timer2_hours": {
+        "name": "Mode 6 timer 2 length"
+      },
+      "mode6_timer2_on_below": {
+        "name": "Mode 6 timer 2 start below"
+      },
+      "mode6_timer2_off_above": {
+        "name": "Mode 6 timer 2 stop above"
+      },
+      "mode7_hours": {
+        "name": "Mode 7 timer length"
+      }
+    },
+    "time": {
+      "mode5_timer1_start": {
+        "name": "Mode 5 timer 1 start"
+      },
+      "mode5_timer2_start": {
+        "name": "Mode 5 timer 2 start"
+      },
+      "mode6_timer1_start": {
+        "name": "Mode 6 timer 1 start"
+      },
+      "mode6_timer2_start": {
+        "name": "Mode 6 timer 2 start"
+      },
+      "mode7_start": {
+        "name": "Mode 7 timer start"
+      },
+      "holiday_return_hour": {
+        "name": "Holiday return time"
+      }
+    },
+    "water_heater": {
+      "water_heater": {
+        "state": {
+          "always_on": "Mode 1: 24 hours",
+          "off_peak_1": "Mode 2: Off-peak 1",
+          "off_peak_2": "Mode 3: Off-peak 2",
+          "solar_pv": "Mode 4: Solar PV",
+          "user_timers": "Mode 5: User timers",
+          "user_timers_temperature": "Mode 6: User timers and temperature",
+          "solar_pv_default_timer": "Mode 7: Solar PV default timer",
+          "holiday": "Mode 8: Holiday"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Not connected to the Reclaim cloud service."
+    },
+    "whole_hours_only": {
+      "message": "Timer start times must be on the hour."
+    }
+  }
+}

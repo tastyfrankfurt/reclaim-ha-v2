@@ -1,0 +1,19 @@
+{
+  "domain": "reclaim_heatpump",
+  "name": "Reclaim Energy Heat Pump",
+  "codeowners": [
+    "@tastyfrankfurt"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/tastyfrankfurt/reclaim-ha-v2",
+  "integration_type": "device",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/tastyfrankfurt/reclaim-ha-v2/issues",
+  "loggers": [
+    "aiomqtt"
+  ],
+  "requirements": [
+    "aiomqtt>=2.0.1"
+  ],
+  "version": "0.1.0"
+}
