@@ -3,6 +3,10 @@
 A Home Assistant integration for Reclaim Energy heat pump hot water systems
 with the wifi-enabled **v2 controller**.
 
+This is an unofficial, community project. It is not made, endorsed or
+supported by Reclaim Energy. "Reclaim Energy" is used only to say which
+hardware it works with.
+
 ## What you get
 
 | Entity | Default | Notes |
