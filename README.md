@@ -80,6 +80,17 @@ pytest
 
 The `api` package has no Home Assistant imports and can be used on its own.
 
+### Security scanning
+
+- **CodeQL** (`.github/workflows/codeql.yaml`) scans the Python code and the
+  workflows on every PR, on pushes to `main` and weekly. Findings show under
+  Security > Code scanning.
+- **Dependency review** (`.github/workflows/dependency-review.yaml`) fails a PR
+  that adds a dependency with a known moderate-or-worse vulnerability.
+- **Dependabot** (`.github/dependabot.yml`) opens weekly PRs for
+  `requirements_test.txt` and the GitHub Actions in use. It does not read
+  `manifest.json`, so the `aiomqtt` requirement there is bumped by hand.
+
 ### Releasing
 
 Bump `version` in `custom_components/reclaim_heatpump/manifest.json` and push to

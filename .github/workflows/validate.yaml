@@ -7,6 +7,10 @@ on:
     - cron: "0 0 * * 1"
   workflow_dispatch:
 
+# Least privilege by default; the release job asks for contents: write itself.
+permissions:
+  contents: read
+
 jobs:
   hacs:
     runs-on: ubuntu-latest
