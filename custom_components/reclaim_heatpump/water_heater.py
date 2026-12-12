@@ -34,6 +34,10 @@ class ReclaimWaterHeater(ReclaimEntity, WaterHeaterEntity):
     """The hot water tank."""
 
     _attr_name = None  # use the device name
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+    # Older Home Assistant versions read the old name instead. Because this
+    # class defines the native name too, newer versions use the native one
+    # and log no deprecation warning.
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = WaterHeaterEntityFeature.OPERATION_MODE
     _attr_operation_list = list(MODES)
@@ -49,13 +53,15 @@ class ReclaimWaterHeater(ReclaimEntity, WaterHeaterEntity):
         )
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Temperature at the tank sensor."""
-        return (
-            self.coordinator.data.get("tank_temperature")
-            if self.coordinator.data
-            else None
-        )
+        data = self.coordinator.data
+        return data.get("tank_temperature") if data else None
+
+    @property
+    def current_temperature(self) -> float | None:
+        """Same value, for Home Assistant versions before the native API."""
+        return self.native_current_temperature
 
     @property
     def current_operation(self) -> str | None:
