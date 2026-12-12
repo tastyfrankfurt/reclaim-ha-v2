@@ -227,3 +227,16 @@ async def test_time_entity_rejects_minutes(
         "time", "set_value", {"entity_id": entity_id, "time": "06:00:00"}, blocking=True
     )
     assert client.writes == [("mode5_timer1_start", 6)]
+
+
+def test_water_heater_uses_native_temperature_api() -> None:
+    """Newer Home Assistant warns unless the native names are on the class itself.
+
+    It only skips the deprecation warning when the class that provides the old
+    name also provides the native one, so both must live on ReclaimWaterHeater.
+    """
+    from custom_components.reclaim_heatpump.water_heater import ReclaimWaterHeater
+
+    members = vars(ReclaimWaterHeater)
+    assert "_attr_native_temperature_unit" in members
+    assert "native_current_temperature" in members
