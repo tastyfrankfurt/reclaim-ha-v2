@@ -34,6 +34,27 @@ Gaps of more than 10 minutes, and any time the connection is down, are not
 counted. The total is saved and survives restarts. Add it under
 **Settings › Dashboards › Energy › Individual devices**.
 
+### Dashboard card
+
+[`examples/dashboard-card.yaml`](examples/dashboard-card.yaml) is a ready-made
+card that uses only cards built into Home Assistant (nothing to install from
+HACS). It shows:
+
+- the tank temperature and power right now, and the energy used today
+- power and tank temperature over the last 24 hours, at full detail
+- a date picker for earlier data: pick a day, week, month or custom range, or
+  step back with its arrows, and the power, temperature and energy graphs and
+  the energy total follow it
+
+Replace `reclaim_heat_pump_1234` with the start of your own entity IDs, then
+paste it under **Edit dashboard › Add card › Manual**.
+
+The date picker graphs use Home Assistant's long-term statistics, which are
+kept for good but only as hourly figures, so a picked day shows the hourly
+mean, min and max rather than every reading. The last 24 hours
+graph uses the full history. Long-term statistics start when the integration is
+installed, so earlier dates are empty.
+
 ## How it connects
 
 The v2 controller has no local API. It talks to the manufacturer's AWS IoT
