@@ -1,0 +1,93 @@
+# Reclaim heat pump dashboard card
+#
+# Uses only cards built into Home Assistant. Nothing to install from HACS.
+#
+# Before pasting, replace every "reclaim_heat_pump_1234" with the start of your
+# own entity IDs. By default they are "reclaim_heat_pump_" plus the last four
+# digits of your device ID. Check under Settings › Devices & services ›
+# Entities by searching for "reclaim".
+#
+# Paste into a dashboard: Edit dashboard › Add card › Manual.
+#
+# What it shows:
+#   1. Right now: tank temperature, power, and energy used today.
+#   2. Last 24 hours: power and tank temperature at full detail.
+#   3. Earlier data: pick a day, week, month or custom range with the date
+#      picker (or step back with its arrows). The graphs and the energy total
+#      below it follow the picked range.
+type: vertical-stack
+cards:
+  - type: glance
+    title: Hot water
+    columns: 3
+    entities:
+      - entity: sensor.reclaim_heat_pump_1234_tank_temperature
+        name: Tank
+      - entity: sensor.reclaim_heat_pump_1234_power
+        name: Power
+      - entity: sensor.reclaim_heat_pump_1234_energy
+        name: Total since added
+
+  - type: statistic
+    name: Energy used today
+    entity: sensor.reclaim_heat_pump_1234_energy
+    stat_type: change
+    period:
+      calendar:
+        period: day
+
+  - type: history-graph
+    title: Last 24 hours
+    hours_to_show: 24
+    entities:
+      - entity: sensor.reclaim_heat_pump_1234_power
+        name: Power
+      - entity: sensor.reclaim_heat_pump_1234_tank_temperature
+        name: Tank temperature
+
+  - type: energy-date-selection
+    collection_key: energy_reclaim
+
+  - type: statistics-graph
+    title: Power
+    energy_date_selection: true
+    collection_key: energy_reclaim
+    chart_type: line
+    stat_types:
+      - mean
+      - max
+    entities:
+      - entity: sensor.reclaim_heat_pump_1234_power
+        name: Power
+
+  - type: statistics-graph
+    title: Tank temperature
+    energy_date_selection: true
+    collection_key: energy_reclaim
+    chart_type: line
+    stat_types:
+      - mean
+      - min
+      - max
+    entities:
+      - entity: sensor.reclaim_heat_pump_1234_tank_temperature
+        name: Tank
+
+  - type: statistics-graph
+    title: Energy used
+    energy_date_selection: true
+    collection_key: energy_reclaim
+    chart_type: bar
+    stat_types:
+      - change
+    entities:
+      - entity: sensor.reclaim_heat_pump_1234_energy
+        name: Energy
+
+  - type: statistic
+    name: Energy used in selected range
+    entity: sensor.reclaim_heat_pump_1234_energy
+    stat_type: change
+    collection_key: energy_reclaim
+    period:
+      energy_date_selection: {}
