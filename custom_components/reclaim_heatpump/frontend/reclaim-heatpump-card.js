@@ -7,8 +7,7 @@
  *
  *   - tank temperature and power now, and energy used today
  *   - power and tank temperature over the last 24 hours
- *   - a date picker for earlier data, with power, temperature and energy
- *     graphs and an energy total that follow the picked range
+ *   - a date picker for earlier data, with temperature and energy graphs and an energy total that follow the picked range
  */
 
 const CARD_TYPE = "reclaim-heatpump-card";
@@ -56,40 +55,42 @@ function buildCards(config, entities) {
     type: "vertical-stack",
     cards: [
       {
-        type: "glance",
-        title: config.title ?? "Hot water",
-        columns: 2,
-        entities: [
-          { entity: tank, name: "Tank" },
-          { entity: power, name: "Power" },
-        ],
-      },
-      {
-        type: "statistic",
-        name: "Energy used today",
-        entity: energy,
-        stat_type: "change",
-        period: { calendar: { period: "day" } },
-      },
-      {
-        type: "history-graph",
-        title: `Last ${hours} hours`,
-        hours_to_show: hours,
-        entities: [
-          { entity: power, name: "Power" },
-          { entity: tank, name: "Tank temperature" },
+        // Today on the left, the recent graph on the right.
+        type: "horizontal-stack",
+        cards: [
+          {
+            type: "vertical-stack",
+            cards: [
+              {
+                type: "glance",
+                title: config.title ?? "Today",
+                columns: 2,
+                entities: [
+                  { entity: tank, name: "Tank" },
+                  { entity: power, name: "Power" },
+                ],
+              },
+              {
+                type: "statistic",
+                name: "Energy used today",
+                entity: energy,
+                stat_type: "change",
+                period: { calendar: { period: "day" } },
+              },
+            ],
+          },
+          {
+            type: "history-graph",
+            title: `Last ${hours} hours`,
+            hours_to_show: hours,
+            entities: [
+              { entity: power, name: "Power" },
+              { entity: tank, name: "Tank temperature" },
+            ],
+          },
         ],
       },
       { type: "energy-date-selection", collection_key: key },
-      {
-        type: "statistics-graph",
-        title: "Power",
-        energy_date_selection: true,
-        collection_key: key,
-        chart_type: "line",
-        stat_types: ["mean", "max"],
-        entities: [{ entity: power, name: "Power" }],
-      },
       {
         type: "statistics-graph",
         title: "Tank temperature",
