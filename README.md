@@ -1,10 +1,12 @@
 # Reclaim Energy heat pump for Home Assistant
 
-[![CI](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml/badge.svg?branch=main)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml)
-[![CodeQL](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml/badge.svg?branch=main)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml)
-[![Release](https://img.shields.io/github/v/release/tastyfrankfurt/reclaim-ha-v2)](https://github.com/tastyfrankfurt/reclaim-ha-v2/releases)
+[![CI](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml/badge.svg)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml)
+[![HACS](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/hacs.yml/badge.svg)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/hacs.yml)
+[![Hassfest](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/hassfest.yml/badge.svg)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/hassfest.yml)
+[![Security](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml/badge.svg)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml)
+[![Release](https://img.shields.io/github/v/release/tastyfrankfurt/reclaim-ha-v2?sort=semver)](https://github.com/tastyfrankfurt/reclaim-ha-v2/releases)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/tastyfrankfurt/reclaim-ha-v2)](LICENSE)
 
 A Home Assistant integration for Reclaim Energy heat pump hot water systems
 with the wifi-enabled **v2 controller**.
@@ -117,7 +119,7 @@ The `api` package has no Home Assistant imports and can be used on its own.
 
 ### Security scanning
 
-- **CodeQL** (`.github/workflows/codeql.yaml`) scans the Python code and the
+- **CodeQL** (`.github/workflows/codeql.yaml`, the Security badge) scans the Python code and the
   workflows on every PR, on pushes to `main` and weekly. Findings show under
   Security > Code scanning.
 - **Dependency review** (`.github/workflows/dependency-review.yaml`) fails a PR
@@ -129,7 +131,7 @@ The `api` package has no Home Assistant imports and can be used on its own.
 ### Releasing
 
 Bump `version` in `custom_components/reclaim_heatpump/manifest.json` and push to
-`main`. When the tests and hassfest pass, the workflow tags `v<version>` and
+`main`. When the tests and hassfest pass, the CI workflow tags `v<version>` and
 publishes a GitHub release (with a zip of the integration). Optional release
 notes go in `.github/release-notes/v<version>.md`; otherwise GitHub generates
 them from the commits.
