@@ -1,4 +1,4 @@
-name: CI
+name: Validate and release
 
 on:
   push:
@@ -7,37 +7,48 @@ on:
     - cron: "0 0 * * 1"
   workflow_dispatch:
 
-# Least privilege by default; the release job asks for contents: write itself.
+# Read-only by default; the release job asks for contents: write itself.
 permissions:
   contents: read
 
 jobs:
+  # HACS validation lives in hacs.yml. Hassfest lives in hassfest.yml and is
+  # called here as well, because the release job below must wait for it.
+  hassfest:
+    uses: ./.github/workflows/hassfest.yml
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install ruff
+      - run: ruff check custom_components tests
+      - run: ruff format --check custom_components tests
+
   tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
-      - run: pip install -r requirements_test.txt ruff
-      - run: ruff check .
-      - run: ruff format --check .
+          python-version: "3.14"
+      - run: pip install -r requirements_test.txt
       - run: pytest -q
 
   # Publishes a release when the version in manifest.json changes on main and
-  # the tests and hassfest pass. Bump "version" to release; nothing happens if
-  # a release for that version already exists. hassfest has its own workflow
-  # (hassfest.yml) for the README badge, and runs again here so a release
-  # can't go out with a manifest that fails it.
+  # the checks above have passed. Bump "version" to release; nothing happens
+  # if a release for that version already exists.
   release:
-    needs: [tests]
+    needs: [lint, tests, hassfest]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master
       - name: Read version
         id: version
         run: |
