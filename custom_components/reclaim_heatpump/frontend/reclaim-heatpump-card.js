@@ -55,28 +55,39 @@ function buildCards(config, entities) {
     type: "vertical-stack",
     cards: [
       {
-        type: "glance",
-        title: config.title ?? "Hot water",
-        columns: 2,
-        entities: [
-          { entity: tank, name: "Tank" },
-          { entity: power, name: "Power" },
-        ],
-      },
-      {
-        type: "statistic",
-        name: "Energy used today",
-        entity: energy,
-        stat_type: "change",
-        period: { calendar: { period: "day" } },
-      },
-      {
-        type: "history-graph",
-        title: `Last ${hours} hours`,
-        hours_to_show: hours,
-        entities: [
-          { entity: power, name: "Power" },
-          { entity: tank, name: "Tank temperature" },
+        // Today on the left, the recent graph on the right.
+        type: "horizontal-stack",
+        cards: [
+          {
+            type: "vertical-stack",
+            cards: [
+              {
+                type: "glance",
+                title: config.title ?? "Today",
+                columns: 2,
+                entities: [
+                  { entity: tank, name: "Tank" },
+                  { entity: power, name: "Power" },
+                ],
+              },
+              {
+                type: "statistic",
+                name: "Energy used today",
+                entity: energy,
+                stat_type: "change",
+                period: { calendar: { period: "day" } },
+              },
+            ],
+          },
+          {
+            type: "history-graph",
+            title: `Last ${hours} hours`,
+            hours_to_show: hours,
+            entities: [
+              { entity: power, name: "Power" },
+              { entity: tank, name: "Tank temperature" },
+            ],
+          },
         ],
       },
       { type: "energy-date-selection", collection_key: key },

@@ -10,40 +10,41 @@
 # Paste into a dashboard: Edit dashboard › Add card › Manual.
 #
 # What it shows:
-#   1. Right now: tank temperature, power, and energy used today.
-#   2. Last 24 hours: power and tank temperature at full detail.
-#   3. Earlier data: pick a day, week, month or custom range with the date
-#      picker (or step back with its arrows). The temperature and energy graphs and the energy total
-#      below it follow the picked range.
+#   1. Side by side: today (tank temperature, power, energy used today) and
+#      the last 24 hours of power and tank temperature at full detail.
+#   2. Earlier data: pick a day, week, month or custom range with the date
+#      picker (or step back with its arrows). The temperature and energy
+#      graphs and the energy total below it follow the picked range.
 type: vertical-stack
 cards:
-  - type: glance
-    title: Hot water
-    columns: 3
-    entities:
-      - entity: sensor.reclaim_heat_pump_1234_tank_temperature
-        name: Tank
-      - entity: sensor.reclaim_heat_pump_1234_power
-        name: Power
-      - entity: sensor.reclaim_heat_pump_1234_energy
-        name: Total since added
-
-  - type: statistic
-    name: Energy used today
-    entity: sensor.reclaim_heat_pump_1234_energy
-    stat_type: change
-    period:
-      calendar:
-        period: day
-
-  - type: history-graph
-    title: Last 24 hours
-    hours_to_show: 24
-    entities:
-      - entity: sensor.reclaim_heat_pump_1234_power
-        name: Power
-      - entity: sensor.reclaim_heat_pump_1234_tank_temperature
-        name: Tank temperature
+  # Today on the left, the last 24 hours on the right.
+  - type: horizontal-stack
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: glance
+            title: Today
+            columns: 2
+            entities:
+              - entity: sensor.reclaim_heat_pump_1234_tank_temperature
+                name: Tank
+              - entity: sensor.reclaim_heat_pump_1234_power
+                name: Power
+          - type: statistic
+            name: Energy used today
+            entity: sensor.reclaim_heat_pump_1234_energy
+            stat_type: change
+            period:
+              calendar:
+                period: day
+      - type: history-graph
+        title: Last 24 hours
+        hours_to_show: 24
+        entities:
+          - entity: sensor.reclaim_heat_pump_1234_power
+            name: Power
+          - entity: sensor.reclaim_heat_pump_1234_tank_temperature
+            name: Tank temperature
 
   - type: energy-date-selection
     collection_key: energy_reclaim
