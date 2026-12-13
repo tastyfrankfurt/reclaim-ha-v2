@@ -1,4 +1,4 @@
-name: CodeQL
+name: Security
 
 # Static analysis (SAST) of the integration code and of these workflows.
 # Results appear under Security > Code scanning.
