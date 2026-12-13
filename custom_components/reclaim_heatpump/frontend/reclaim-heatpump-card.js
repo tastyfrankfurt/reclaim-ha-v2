@@ -17,31 +17,53 @@ const KEYS = {
   power_entity: "power",
   energy_entity: "energy",
 };
+// What each sensor must measure. An entity that measures something else is
+// never used, even if it was picked in the editor.
+const DEVICE_CLASS = {
+  tank_entity: "temperature",
+  power_entity: "power",
+  energy_entity: "energy",
+};
 
-function heatPumpEntities(hass) {
+function deviceClass(hass, entityId) {
+  return hass?.states?.[entityId]?.attributes?.device_class;
+}
+
+function heatPumpSensors(hass, deviceId) {
   return Object.values(hass?.entities ?? {}).filter(
-    (entry) => entry.platform === PLATFORM,
+    (entry) =>
+      entry.platform === PLATFORM &&
+      entry.entity_id.startsWith("sensor.") &&
+      (!deviceId || entry.device_id === deviceId),
   );
 }
 
-function findEntity(hass, key, deviceId) {
-  const entries = heatPumpEntities(hass).filter(
-    (entry) => !deviceId || entry.device_id === deviceId,
+function findEntity(hass, option, deviceId) {
+  const key = KEYS[option];
+  const wanted = DEVICE_CLASS[option];
+  const sensors = heatPumpSensors(hass, deviceId).filter(
+    (entry) => deviceClass(hass, entry.entity_id) === wanted,
   );
   const match =
-    entries.find((entry) => entry.translation_key === key) ??
-    entries.find(
+    sensors.find((entry) => entry.translation_key === key) ??
+    sensors.find((entry) => entry.entity_id.endsWith(`_${key}`)) ??
+    // The tank is the only temperature sensor turned on by default besides
+    // ambient, so as a last resort skip ambient and take the first other one.
+    sensors.find(
       (entry) =>
-        entry.entity_id.startsWith("sensor.") &&
-        entry.entity_id.endsWith(`_${key}`),
+        option !== "tank_entity" || !entry.entity_id.includes("ambient"),
     );
   return match?.entity_id;
 }
 
 function resolveEntities(hass, config) {
   const resolved = {};
-  for (const [option, key] of Object.entries(KEYS)) {
-    resolved[option] = config[option] || findEntity(hass, key, config.device_id);
+  for (const option of Object.keys(KEYS)) {
+    const picked = config[option];
+    resolved[option] =
+      picked && deviceClass(hass, picked) === DEVICE_CLASS[option]
+        ? picked
+        : findEntity(hass, option, config.device_id);
   }
   return resolved;
 }
@@ -123,7 +145,7 @@ function buildCards(config, entities) {
 
 class ReclaimHeatpumpCard extends HTMLElement {
   static getStubConfig(hass) {
-    const device = heatPumpEntities(hass).find((entry) => entry.device_id);
+    const device = heatPumpSensors(hass).find((entry) => entry.device_id);
     return device ? { device_id: device.device_id } : {};
   }
 
