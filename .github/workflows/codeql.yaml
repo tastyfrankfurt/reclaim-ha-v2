@@ -1,7 +1,10 @@
 name: Security
 
-# Static analysis (SAST) of the integration code and of these workflows.
-# Results appear under Security > Code scanning.
+# Open source SAST and SCA: CodeQL, Bandit and pip-audit. These run alongside
+# "Validate and release" but are not dependencies of its release job, so a
+# scanner hiccup never blocks a release. Findings show up under the
+# repository's Security > Code scanning tab. (Dependency review on PRs lives in
+# dependency-review.yaml.)
 on:
   push:
     branches: [main]
@@ -34,3 +37,58 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
+
+  # SAST: Bandit, a Python security linter. Fails the check on medium or
+  # higher severity findings; all findings are uploaded to Code scanning.
+  bandit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install "bandit[sarif]"
+      - name: Report all findings to Code scanning
+        run: bandit -r custom_components -f sarif -o bandit.sarif --exit-zero
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: bandit.sarif
+          category: bandit
+      - name: Fail on medium or high severity
+        run: bandit -r custom_components --severity-level medium
+
+  # SCA: pip-audit against the environment CI builds (Home Assistant, aiomqtt
+  # and the test harness). Home Assistant users get most of these packages from
+  # their HA install, so this is advisory: known CVEs are listed in the job
+  # summary and raised as a warning annotation, but the check stays green. It
+  # goes red only if pip-audit itself errors.
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements_test.txt pip-audit
+      - name: Audit installed packages
+        run: |
+          status=0
+          pip-audit --skip-editable --desc off -f markdown -o audit.md || status=$?
+          {
+            echo "## pip-audit"
+            echo
+            echo "Known vulnerabilities in the CI test environment (Home Assistant and its dependencies)."
+            echo
+            cat audit.md 2>/dev/null
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            if [ -s audit.md ]; then
+              echo "::warning title=pip-audit::Known vulnerabilities in Home Assistant's dependencies; see the job summary."
+            else
+              exit "$status"
+            fi
+          fi

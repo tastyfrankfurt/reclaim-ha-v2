@@ -119,9 +119,11 @@ The `api` package has no Home Assistant imports and can be used on its own.
 
 ### Security scanning
 
-- **CodeQL** (`.github/workflows/codeql.yaml`, the Security badge) scans the Python code and the
-  workflows on every PR, on pushes to `main` and weekly. Findings show under
-  Security > Code scanning.
+- **Security** (`.github/workflows/codeql.yaml`) runs CodeQL on the Python
+  code and the workflows, Bandit on the integration (fails on medium or higher
+  severity) and pip-audit on the CI environment (advisory, listed in the job
+  summary). It runs on every PR, on pushes to `main` and weekly. Findings show
+  under Security > Code scanning.
 - **Dependency review** (`.github/workflows/dependency-review.yaml`) fails a PR
   that adds a dependency with a known moderate-or-worse vulnerability.
 - **Dependabot** (`.github/dependabot.yml`) opens weekly PRs for
@@ -131,7 +133,7 @@ The `api` package has no Home Assistant imports and can be used on its own.
 ### Releasing
 
 Bump `version` in `custom_components/reclaim_heatpump/manifest.json` and push to
-`main`. When the tests and hassfest pass, the CI workflow tags `v<version>` and
+`main`. When lint, the tests and hassfest pass, the Validate and release workflow tags `v<version>` and
 publishes a GitHub release (with a zip of the integration). Optional release
 notes go in `.github/release-notes/v<version>.md`; otherwise GitHub generates
 them from the commits.
