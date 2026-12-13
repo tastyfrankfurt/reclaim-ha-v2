@@ -1,7 +1,15 @@
 # Reclaim Energy heat pump for Home Assistant
 
+[![CI](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml/badge.svg?branch=main)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/validate.yaml)
+[![CodeQL](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml/badge.svg?branch=main)](https://github.com/tastyfrankfurt/reclaim-ha-v2/actions/workflows/codeql.yaml)
+[![Release](https://img.shields.io/github/v/release/tastyfrankfurt/reclaim-ha-v2)](https://github.com/tastyfrankfurt/reclaim-ha-v2/releases)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A Home Assistant integration for Reclaim Energy heat pump hot water systems
 with the wifi-enabled **v2 controller**.
+
+This project has nothing to do with Reclaim.
 
 This is an unofficial, community project. It is not made, endorsed or
 supported by Reclaim Energy. "Reclaim Energy" is used only to say which
