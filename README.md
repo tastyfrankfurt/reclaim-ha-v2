@@ -36,9 +36,9 @@ counted. The total is saved and survives restarts. Add it under
 
 ### Dashboard card
 
-[`examples/dashboard-card.yaml`](examples/dashboard-card.yaml) is a ready-made
-card that uses only cards built into Home Assistant (nothing to install from
-HACS). It shows:
+The integration comes with a dashboard card. Go to **Edit dashboard › Add card**
+and pick **Reclaim heat pump** from the list. It finds your heat pump's
+entities by itself and shows:
 
 - the tank temperature and power right now, and the energy used today
 - power and tank temperature over the last 24 hours, at full detail
@@ -46,14 +46,20 @@ HACS). It shows:
   step back with its arrows, and the power, temperature and energy graphs and
   the energy total follow it
 
-Replace `reclaim_heat_pump_1234` with the start of your own entity IDs, then
-paste it under **Edit dashboard › Add card › Manual**.
+The card editor lets you change the title, the hours in the recent graph, the
+heat pump (if you have more than one) and the entities. It's built from cards
+that come with Home Assistant, so there's nothing extra to install. If the card
+isn't in the list straight after installing or updating, restart Home Assistant
+and refresh the browser.
 
 The date picker graphs use Home Assistant's long-term statistics, which are
 kept for good but only as hourly figures, so a picked day shows the hourly
-mean, min and max rather than every reading. The last 24 hours
-graph uses the full history. Long-term statistics start when the integration is
-installed, so earlier dates are empty.
+mean, min and max rather than every reading. The last 24 hours graph uses the
+full history. Statistics start when the integration is installed, so earlier
+dates are empty.
+
+If you'd rather build your own, [`examples/dashboard-card.yaml`](examples/dashboard-card.yaml)
+has the same layout as plain YAML to paste into a manual card.
 
 ## How it connects
 
