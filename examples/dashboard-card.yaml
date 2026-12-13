@@ -13,7 +13,7 @@
 #   1. Right now: tank temperature, power, and energy used today.
 #   2. Last 24 hours: power and tank temperature at full detail.
 #   3. Earlier data: pick a day, week, month or custom range with the date
-#      picker (or step back with its arrows). The graphs and the energy total
+#      picker (or step back with its arrows). The temperature and energy graphs and the energy total
 #      below it follow the picked range.
 type: vertical-stack
 cards:
@@ -47,18 +47,6 @@ cards:
 
   - type: energy-date-selection
     collection_key: energy_reclaim
-
-  - type: statistics-graph
-    title: Power
-    energy_date_selection: true
-    collection_key: energy_reclaim
-    chart_type: line
-    stat_types:
-      - mean
-      - max
-    entities:
-      - entity: sensor.reclaim_heat_pump_1234_power
-        name: Power
 
   - type: statistics-graph
     title: Tank temperature

@@ -43,8 +43,8 @@ entities by itself and shows:
 - the tank temperature and power right now, and the energy used today
 - power and tank temperature over the last 24 hours, at full detail
 - a date picker for earlier data: pick a day, week, month or custom range, or
-  step back with its arrows, and the power, temperature and energy graphs and
-  the energy total follow it
+  step back with its arrows, and the tank temperature and energy graphs and the
+  energy total follow it
 
 The card editor lets you change the title, the hours in the recent graph, the
 heat pump (if you have more than one) and the entities. It's built from cards

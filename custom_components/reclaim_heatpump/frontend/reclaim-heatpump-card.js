@@ -7,8 +7,7 @@
  *
  *   - tank temperature and power now, and energy used today
  *   - power and tank temperature over the last 24 hours
- *   - a date picker for earlier data, with power, temperature and energy
- *     graphs and an energy total that follow the picked range
+ *   - a date picker for earlier data, with temperature and energy graphs and an energy total that follow the picked range
  */
 
 const CARD_TYPE = "reclaim-heatpump-card";
@@ -81,15 +80,6 @@ function buildCards(config, entities) {
         ],
       },
       { type: "energy-date-selection", collection_key: key },
-      {
-        type: "statistics-graph",
-        title: "Power",
-        energy_date_selection: true,
-        collection_key: key,
-        chart_type: "line",
-        stat_types: ["mean", "max"],
-        entities: [{ entity: power, name: "Power" }],
-      },
       {
         type: "statistics-graph",
         title: "Tank temperature",
