@@ -36,6 +36,13 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install -r requirements_test.txt
+      # Home Assistant leaves some indirect dependencies (such as habluetooth)
+      # unpinned, so pip picks versions it was never tested with. Reinstall
+      # against the constraints file shipped inside the homeassistant package.
+      - name: Match Home Assistant's own dependency versions
+        run: |
+          constraints=$(python -c "from importlib.metadata import distribution; print(distribution('homeassistant').locate_file('homeassistant/package_constraints.txt'))")
+          pip install -r requirements_test.txt -c "$constraints"
       - run: pytest -q
 
   # Publishes a release when the version in manifest.json changes on main and
