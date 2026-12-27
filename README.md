@@ -111,6 +111,8 @@ Requires Home Assistant 2025.2 or newer. The integration icon shows from 2026.3.
 
 ```sh
 pip install -r requirements_test.txt ruff
+# use the dependency versions Home Assistant itself pins
+pip install -r requirements_test.txt -c "$(python -c "from importlib.metadata import distribution; print(distribution('homeassistant').locate_file('homeassistant/package_constraints.txt'))")"
 ruff check . && ruff format --check .
 pytest
 ```
